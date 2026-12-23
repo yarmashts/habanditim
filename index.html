@@ -93,6 +93,15 @@ footer p a{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none
 footer p a:hover{color:var(--fire)}
 @media(max-width:720px){.about .wrap{grid-template-columns:1fr}.about img{width:200px;margin:0 auto;order:-1}section{padding:3.2rem 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.reg{max-width:640px;margin:2rem auto 0;text-align:right;display:grid;gap:1rem}
+.reg label{display:grid;gap:.3rem;font-weight:800}
+.reg input,.reg textarea{font:inherit;width:100%;padding:.6rem .75rem;border:3px solid var(--ink);border-radius:3px;background:var(--paper);color:var(--ink)}
+.reg .check{display:flex;gap:.6rem;align-items:flex-start;font-weight:500}
+.reg .check input{width:1.2rem;height:1.2rem;margin-top:.35rem;flex:none}
+.reg [hidden]{display:none}
+.reg .hp{position:absolute;left:-9999px}
+.reg button{font:inherit;font-weight:800;cursor:pointer}
+.reg output{font-weight:800}
 </style>
 </head>
 <body>
@@ -178,8 +187,22 @@ footer p a:hover{color:var(--fire)}
 <section class="cta" id="join">
   <div class="wrap">
     <h2>יש לכם להקה?</h2>
-    <p>הבנדיטים מחפשים להקות ישראליות עם חומר מקורי ורצון לעלות על הבמה. עקבו אחרי ההודעות בעמודי ההפקה כדי לדעת מתי נפתחים הדיונים לעונה הבאה.</p>
-    <a class="btn" href="https://www.facebook.com/share/18c212Lfn6/">לעמוד ההפקה בפייסבוק</a>
+    <p>להקות צעירות, עד גיל 25: שלחו לנו פרטים וקישורים לנגינה שלכם. אם זה מתאים, נחזור אליכם.</p>
+    <form class="reg" id="reg">
+      <label>שם הלהקה<input name="band" required maxlength="100"></label>
+      <label>שם איש/אשת הקשר<input name="contact" required maxlength="100" autocomplete="name"></label>
+      <label>גיל החבר/ה המבוגר/ת בלהקה<input name="age" type="number" required min="10" max="25"></label>
+      <label>עיר<input name="city" maxlength="60"></label>
+      <label>טלפון<input name="phone" type="tel" required maxlength="20" autocomplete="tel"></label>
+      <label>אימייל<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <label>קישורים (יוטיוב, אינסטגרם, טיקטוק, ספוטיפיי)<textarea name="links" rows="3" required maxlength="1500"></textarea></label>
+      <label>כמה מילים על הלהקה<textarea name="about" rows="4" maxlength="1500"></textarea></label>
+      <label class="check" id="parentRow" hidden><input type="checkbox" name="parent" value="yes">אני מתחת לגיל 18, והורה שלי מאשר את שליחת הפרטים.</label>
+      <label class="check"><input type="checkbox" name="consent" value="yes" required>אני מסכים/ה שהפקת הבנדיטים תשמור את הפרטים ותיצור איתי קשר לגבי ההרשמה.</label>
+      <label class="hp" aria-hidden="true">אתר<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn" type="submit">שליחה</button>
+      <output id="regMsg" aria-live="polite"></output>
+    </form>
   </div>
 </section>
 
@@ -219,6 +242,29 @@ footer p a:hover{color:var(--fire)}
     if(!muted)send('playVideo');
     b.textContent=muted?'🔇 הסרטון מושתק – לחצו להפעלת קול':'🔊 הקול פועל – לחצו להשתקה';
     b.setAttribute('aria-pressed',muted);
+  });
+})();
+</script>
+<script>
+(function(){
+  var URL_='https://script.google.com/macros/s/AKfycbz9Q0gSoMAJr3B1hmZ1YBg62gcbxydSHcZ4KzqFvAmDN6ObJDokg42DLcFq4muymvfR/exec';
+  var f=document.getElementById('reg'),m=document.getElementById('regMsg'),row=document.getElementById('parentRow');
+  f.age.addEventListener('input',function(){
+    var minor=f.age.value!==''&&Number(f.age.value)<18;
+    row.hidden=!minor; f.parent.required=minor;
+  });
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var b=f.querySelector('button'); b.disabled=true; m.textContent='שולח…';
+    fetch(URL_,{method:'POST',body:new URLSearchParams(new FormData(f))})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        if(!d.ok)throw 0;
+        f.reset(); row.hidden=true; f.parent.required=false;
+        m.textContent='קיבלנו! אם יתאים, נחזור אליכם.';
+      })
+      .catch(function(){m.textContent='השליחה לא הצליחה. נסו שוב, או כתבו לנו ל-banditim26@gmail.com';})
+      .then(function(){b.disabled=false;});
   });
 })();
 </script>
