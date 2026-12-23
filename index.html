@@ -99,6 +99,9 @@ footer p a:hover{color:var(--fire)}
 .reg .check{display:flex;gap:.6rem;align-items:flex-start;font-weight:500}
 .reg .check input{width:1.2rem;height:1.2rem;margin-top:.35rem;flex:none}
 .reg [hidden]{display:none}
+.reg .req{font-size:1.2em;margin-inline-start:.15em}
+.reg [aria-invalid="true"]{outline:4px solid #8b0000}
+.reg output{font-weight:700}
 .reg .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0}
 .reg button{font:inherit;font-weight:800;cursor:pointer}
 .reg output{font-weight:800}
@@ -186,17 +189,18 @@ footer p a:hover{color:var(--fire)}
   <div class="wrap">
     <h2>יש לכם להקה?</h2>
     <p>להקות צעירות, עד גיל 25: שלחו לנו פרטים וקישורים לנגינה שלכם. אם זה מתאים, נחזור אליכם.</p>
-    <form class="reg" id="reg">
-      <label>שם הלהקה<input name="band" required maxlength="100"></label>
-      <label>שם איש/אשת הקשר<input name="contact" required maxlength="100" autocomplete="name"></label>
-      <label>גיל החבר/ה המבוגר/ת בלהקה<input name="age" type="number" required min="10" max="25"></label>
+    <form class="reg" id="reg" novalidate>
+      <p><b class="req" aria-hidden="true">*</b> שדה חובה</p>
+      <label><span>שם הלהקה <b class="req" aria-hidden="true">*</b></span><input name="band" required maxlength="100"></label>
+      <label><span>שם איש/אשת הקשר <b class="req" aria-hidden="true">*</b></span><input name="contact" required maxlength="100" autocomplete="name"></label>
+      <label><span>גיל החבר/ה המבוגר/ת בלהקה <b class="req" aria-hidden="true">*</b></span><input name="age" type="number" required min="10" max="25"></label>
       <label>עיר<input name="city" maxlength="60"></label>
-      <label>טלפון<input name="phone" type="tel" required maxlength="20" autocomplete="tel"></label>
-      <label>אימייל<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
-      <label>קישורים (יוטיוב, אינסטגרם, טיקטוק, ספוטיפיי)<textarea name="links" rows="3" required maxlength="1500"></textarea></label>
+      <label><span>טלפון <b class="req" aria-hidden="true">*</b></span><input name="phone" type="tel" required maxlength="20" autocomplete="tel"></label>
+      <label><span>אימייל <b class="req" aria-hidden="true">*</b></span><input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <label>קישורים (יוטיוב, אינסטגרם, טיקטוק, ספוטיפיי)<textarea name="links" rows="3" maxlength="1500"></textarea></label>
       <label>כמה מילים על הלהקה<textarea name="about" rows="4" maxlength="1500"></textarea></label>
-      <label class="check" id="parentRow" hidden><input type="checkbox" name="parent" value="yes">אני מתחת לגיל 18, והורה שלי מאשר את שליחת הפרטים.</label>
-      <label class="check"><input type="checkbox" name="consent" value="yes" required>אני מסכים/ה שהפקת הבנדיטים תשמור את הפרטים ותיצור איתי קשר לגבי ההרשמה.</label>
+      <label class="check" id="parentRow" hidden><input type="checkbox" name="parent" value="yes"><span>אני מתחת לגיל 18, והורה שלי מאשר את שליחת הפרטים. <b class="req" aria-hidden="true">*</b></span></label>
+      <label class="check"><input type="checkbox" name="consent" value="yes" required><span>אני מסכים/ה שהפקת הבנדיטים תשמור את הפרטים ותיצור איתי קשר לגבי ההרשמה. <b class="req" aria-hidden="true">*</b></span></label>
       <label class="hp" aria-hidden="true">אתר<input name="website" tabindex="-1" autocomplete="off"></label>
       <button class="btn" type="submit">שליחה</button>
       <output id="regMsg" aria-live="polite"></output>
@@ -253,6 +257,22 @@ footer p a:hover{color:var(--fire)}
   });
   f.addEventListener('submit',function(e){
     e.preventDefault();
+    var names={band:'שם הלהקה',contact:'שם איש/אשת הקשר',age:'גיל',phone:'טלפון',email:'אימייל',parent:'אישור הורה',consent:'תיבת ההסכמה'};
+    var missing=[],wrong=[],first=null;
+    Object.keys(names).forEach(function(n){
+      var el=f.elements[n],bad=false;
+      el.removeAttribute('aria-invalid');
+      if(el.required&&(el.type==='checkbox'?!el.checked:!el.value.trim())){missing.push(names[n]);bad=true;}
+      else if(n==='age'&&(Number(el.value)<10||Number(el.value)>25)){wrong.push('הגיל צריך להיות בין 10 ל-25');bad=true;}
+      else if(n==='email'&&!el.checkValidity()){wrong.push('כתובת האימייל לא תקינה');bad=true;}
+      if(bad){el.setAttribute('aria-invalid','true');first=first||el;}
+    });
+    if(first){
+      if(missing.length)wrong.unshift('לא מולא: '+missing.join(', '));
+      m.textContent='הטופס לא נשלח. '+wrong.join('. ')+'.';
+      first.focus();
+      return;
+    }
     var b=f.querySelector('button'); b.disabled=true; m.textContent='שולח…';
     fetch(URL_,{method:'POST',body:new URLSearchParams(new FormData(f))})
       .then(function(r){return r.json();})
