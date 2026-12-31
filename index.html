@@ -114,6 +114,14 @@ footer p a:hover{color:var(--fire)}
 .cta .reg p{margin:0}
 .actions{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
 .cta .reg .btn.back{background:transparent;color:var(--ink)}
+.done{max-width:460px;margin:2rem auto 0;background:#fff;color:#14161a;border:5px solid #1565c0;border-radius:12px;padding:2rem 1.25rem;text-align:center;scroll-margin-top:100px}
+.done[hidden]{display:none}
+.done:focus{outline:none}
+.done svg{width:96px;height:96px;display:block;margin:0 auto 1rem}
+.done h3{font-size:2rem;color:#1565c0;margin-bottom:.5rem}
+.cta .done p{margin:0 auto 1.25rem}
+.cta .done .btn{font:inherit;font-weight:800;cursor:pointer;background:#1565c0;border-color:#1565c0;color:#fff}
+.reg[hidden]{display:none}
 .reg{max-width:460px;margin:2rem auto 0;text-align:right;display:grid;gap:1rem}
 .reg label{display:grid;gap:.3rem;font-weight:800}
 .reg input,.reg textarea{font:inherit;width:100%;padding:.6rem .75rem;border:3px solid var(--ink);border-radius:3px;background:var(--paper);color:var(--ink)}
@@ -262,6 +270,12 @@ footer .legal{margin:.8rem 0 0;display:flex;gap:1.25rem;justify-content:center;f
       <label class="hp" aria-hidden="true">אתר<input name="website" tabindex="-1" autocomplete="off"></label>
       <output id="regMsg" aria-live="polite"></output>
     </form>
+    <div class="done" id="done" tabindex="-1" role="status" hidden>
+      <svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#1565c0"/><path d="M26 50l15 15 30-33" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>ההרשמה נקלטה!</h3>
+      <p>קיבלנו את הפרטים. אם יתאים, נחזור אליכם.</p>
+      <button class="btn" type="button" id="again">הרשמת להקה נוספת</button>
+    </div>
   </div>
 </section>
 
@@ -299,6 +313,8 @@ footer .legal{margin:.8rem 0 0;display:flex;gap:1.25rem;justify-content:center;f
     var minor=f.age.value!==''&&Number(f.age.value)<18;
     row.hidden=!minor; f.parent.required=minor;
   });
+  var done=document.getElementById('done');
+  document.getElementById('again').addEventListener('click',function(){done.hidden=true;f.hidden=false;show(0);});
   var steps=f.querySelectorAll('.step'),prog=document.getElementById('progress'),cur=0;
   var names={band:'שם הלהקה',contact:'שם איש/אשת הקשר',age:'גיל',phone:'טלפון',email:'אימייל',parent:'אישור הורה',consent:'תיבת ההסכמה'};
   function show(n){
@@ -339,7 +355,8 @@ footer .legal{margin:.8rem 0 0;display:flex;gap:1.25rem;justify-content:center;f
       .then(function(d){
         if(!d.ok)throw 0;
         f.reset(); row.hidden=true; f.parent.required=false; show(0);
-        m.textContent='קיבלנו! אם יתאים, נחזור אליכם.';
+        f.hidden=true; done.hidden=false;
+        done.focus({preventScroll:true}); done.scrollIntoView({block:'center'});
       })
       .catch(function(){m.textContent='השליחה לא הצליחה. נסו שוב, או כתבו לנו ל-banditim26@gmail.com';})
       .then(function(){b.disabled=false;});
