@@ -108,7 +108,13 @@ footer p a{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none
 footer p a:hover{color:var(--fire)}
 @media(max-width:720px){.about .wrap{grid-template-columns:1fr}.about img{width:200px;margin:0 auto;order:-1}section{padding:3.2rem 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.reg{max-width:640px;margin:2rem auto 0;text-align:right;display:grid;gap:1rem}
+.step{display:grid;gap:1rem}
+.progress{font-weight:800}
+.progress:focus{outline:none}
+.cta .reg p{margin:0}
+.actions{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+.cta .reg .btn.back{background:transparent;color:var(--ink)}
+.reg{max-width:460px;margin:2rem auto 0;text-align:right;display:grid;gap:1rem}
 .reg label{display:grid;gap:.3rem;font-weight:800}
 .reg input,.reg textarea{font:inherit;width:100%;padding:.6rem .75rem;border:3px solid var(--ink);border-radius:3px;background:var(--paper);color:var(--ink)}
 .reg .check{display:flex;gap:.6rem;align-items:flex-start;font-weight:500}
@@ -210,31 +216,6 @@ footer .legal{margin:.8rem 0 0;display:flex;gap:1.25rem;justify-content:center;f
   </div>
 </section>
 
-<section class="cta" id="join">
-  <div class="wrap">
-    <h2>יש לכם להקה?</h2>
-    <p><strong>הרשמה ללהקות צעירות לתחרות הבנדיטים</strong></p>
-    <p>להקות צעירות, עד גיל 25: שלחו לנו פרטים וקישורים לנגינה שלכם. אם זה מתאים, נחזור אליכם.</p>
-    <form class="reg" id="reg" novalidate>
-      <p><b class="req" aria-hidden="true">*</b> שדה חובה</p>
-      <label><span>שם הלהקה <b class="req" aria-hidden="true">*</b></span><input name="band" required maxlength="100"></label>
-      <label><span>שם איש/אשת הקשר <b class="req" aria-hidden="true">*</b></span><input name="contact" required maxlength="100" autocomplete="name"></label>
-      <label><span>גיל החבר/ה המבוגר/ת בלהקה <b class="req" aria-hidden="true">*</b></span><input name="age" type="number" required min="10" max="25"></label>
-      <label>עיר<input name="city" maxlength="60"></label>
-      <label><span>טלפון <b class="req" aria-hidden="true">*</b></span><input name="phone" type="tel" required maxlength="20" autocomplete="tel"></label>
-      <label><span>אימייל <b class="req" aria-hidden="true">*</b></span><input name="email" type="email" required maxlength="120" autocomplete="email"></label>
-      <label>קישורים (יוטיוב, אינסטגרם, טיקטוק, ספוטיפיי)<textarea name="links" rows="3" maxlength="1500"></textarea></label>
-      <label>כמה מילים על הלהקה<textarea name="about" rows="4" maxlength="1500"></textarea></label>
-      <label class="check" id="parentRow" hidden><input type="checkbox" name="parent" value="yes"><span>אני מתחת לגיל 18, והורה שלי מאשר את שליחת הפרטים. <b class="req" aria-hidden="true">*</b></span></label>
-      <label class="check"><input type="checkbox" name="consent" value="yes" required><span>אני מסכים/ה שהפקת הבנדיטים תשמור את הפרטים ותיצור איתי קשר לגבי ההרשמה. <b class="req" aria-hidden="true">*</b></span></label>
-      <label class="hp" aria-hidden="true">אתר<input name="website" tabindex="-1" autocomplete="off"></label>
-      <p style="font-size:.95rem;line-height:1.6">הפרטים נאספים על ידי הפקת הבנדיטים לצורך בדיקת ההרשמה ויצירת קשר. אין חובה חוקית למסור אותם, אבל בלי שדות החובה לא ניתן להירשם. <a href="privacy.html">מדיניות הפרטיות</a></p>
-      <button class="btn" type="submit">שליחה</button>
-      <output id="regMsg" aria-live="polite"></output>
-    </form>
-  </div>
-</section>
-
 <section id="follow">
   <div class="wrap">
     <h2>עקבו אחרינו</h2>
@@ -249,6 +230,40 @@ footer .legal{margin:.8rem 0 0;display:flex;gap:1.25rem;justify-content:center;f
 
 <section class="poster"><div class="wrap"><img src="%D7%91%D7%90%D7%A0%D7%A8%20%D7%91%D7%A0%D7%93%D7%99%D7%98%D7%99%D7%9D%20%D7%99%D7%95%D7%98%D7%99%D7%95%D7%91.jpeg" alt="הבנדיטים – הלהקה הבאה של ישראל" width="1920" height="1080" loading="lazy"></div></section>
 <!-- באנר הרוחב (באנר בנדיטים.jpeg) הוסר זמנית: יש בקובץ עצמו אזור מטושטש באמצע -->
+
+<section class="cta" id="join">
+  <div class="wrap">
+    <h2>יש לכם להקה?</h2>
+    <p><strong>הרשמה ללהקות צעירות לתחרות הבנדיטים</strong></p>
+    <p>להקות צעירות, עד גיל 25: שלחו לנו פרטים וקישורים לנגינה שלכם. אם זה מתאים, נחזור אליכם.</p>
+    <form class="reg" id="reg" novalidate>
+      <p class="progress" id="progress" tabindex="-1">שלב 1 מתוך 3: הלהקה</p>
+      <p><b class="req" aria-hidden="true">*</b> שדה חובה</p>
+      <div class="step" data-title="הלהקה">
+        <label><span>שם הלהקה <b class="req" aria-hidden="true">*</b></span><input name="band" required maxlength="100"></label>
+        <label><span>גיל החבר/ה המבוגר/ת בלהקה <b class="req" aria-hidden="true">*</b></span><input name="age" type="number" required min="10" max="25"></label>
+        <label>עיר<input name="city" maxlength="60"></label>
+        <div class="actions"><button class="btn" type="button" data-next>המשך</button></div>
+      </div>
+      <div class="step" data-title="איש קשר" hidden>
+        <label><span>שם איש/אשת הקשר <b class="req" aria-hidden="true">*</b></span><input name="contact" required maxlength="100" autocomplete="name"></label>
+        <label><span>טלפון <b class="req" aria-hidden="true">*</b></span><input name="phone" type="tel" required maxlength="20" autocomplete="tel"></label>
+        <label><span>אימייל <b class="req" aria-hidden="true">*</b></span><input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+        <div class="actions"><button class="btn" type="button" data-next>המשך</button><button class="btn back" type="button" data-back>חזרה</button></div>
+      </div>
+      <div class="step" data-title="על הלהקה ושליחה" hidden>
+        <label>קישורים (יוטיוב, אינסטגרם, טיקטוק, ספוטיפיי)<textarea name="links" rows="2" maxlength="1500"></textarea></label>
+        <label>כמה מילים על הלהקה<textarea name="about" rows="3" maxlength="1500"></textarea></label>
+        <label class="check" id="parentRow" hidden><input type="checkbox" name="parent" value="yes"><span>אני מתחת לגיל 18, והורה שלי מאשר את שליחת הפרטים. <b class="req" aria-hidden="true">*</b></span></label>
+        <label class="check"><input type="checkbox" name="consent" value="yes" required><span>אני מסכים/ה שהפקת הבנדיטים תשמור את הפרטים ותיצור איתי קשר לגבי ההרשמה. <b class="req" aria-hidden="true">*</b></span></label>
+        <p style="font-size:.95rem;line-height:1.6">הפרטים נאספים על ידי הפקת הבנדיטים לצורך בדיקת ההרשמה ויצירת קשר. אין חובה חוקית למסור אותם, אבל בלי שדות החובה לא ניתן להירשם. <a href="privacy.html">מדיניות הפרטיות</a></p>
+        <div class="actions"><button class="btn" type="submit">שליחה</button><button class="btn back" type="button" data-back>חזרה</button></div>
+      </div>
+      <label class="hp" aria-hidden="true">אתר<input name="website" tabindex="-1" autocomplete="off"></label>
+      <output id="regMsg" aria-live="polite"></output>
+    </form>
+  </div>
+</section>
 
 </main>
 <footer>
@@ -284,30 +299,46 @@ footer .legal{margin:.8rem 0 0;display:flex;gap:1.25rem;justify-content:center;f
     var minor=f.age.value!==''&&Number(f.age.value)<18;
     row.hidden=!minor; f.parent.required=minor;
   });
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var names={band:'שם הלהקה',contact:'שם איש/אשת הקשר',age:'גיל',phone:'טלפון',email:'אימייל',parent:'אישור הורה',consent:'תיבת ההסכמה'};
+  var steps=f.querySelectorAll('.step'),prog=document.getElementById('progress'),cur=0;
+  var names={band:'שם הלהקה',contact:'שם איש/אשת הקשר',age:'גיל',phone:'טלפון',email:'אימייל',parent:'אישור הורה',consent:'תיבת ההסכמה'};
+  function show(n){
+    cur=n;
+    steps.forEach(function(x,i){x.hidden=i!==n;});
+    prog.textContent='שלב '+(n+1)+' מתוך '+steps.length+': '+steps[n].dataset.title;
+    m.textContent='';
+    prog.focus();
+  }
+  function check(box,quiet){
     var missing=[],wrong=[],first=null;
     Object.keys(names).forEach(function(n){
       var el=f.elements[n],bad=false;
+      if(!box.contains(el))return;
       el.removeAttribute('aria-invalid');
       if(el.required&&(el.type==='checkbox'?!el.checked:!el.value.trim())){missing.push(names[n]);bad=true;}
       else if(n==='age'&&(Number(el.value)<10||Number(el.value)>25)){wrong.push('הגיל צריך להיות בין 10 ל-25');bad=true;}
       else if(n==='email'&&!el.checkValidity()){wrong.push('כתובת האימייל לא תקינה');bad=true;}
       if(bad){el.setAttribute('aria-invalid','true');first=first||el;}
     });
-    if(first){
+    if(!first){m.textContent='';return true;}
+    if(!quiet){
       if(missing.length)wrong.unshift('לא מולא: '+missing.join(', '));
-      m.textContent='הטופס לא נשלח. '+wrong.join('. ')+'.';
+      m.textContent=(cur<steps.length-1?'':'הטופס לא נשלח. ')+wrong.join('. ')+'.';
       first.focus();
-      return;
     }
-    var b=f.querySelector('button'); b.disabled=true; m.textContent='שולח…';
+    return false;
+  }
+  f.querySelectorAll('[data-next]').forEach(function(x){x.addEventListener('click',function(){if(check(steps[cur]))show(cur+1);});});
+  f.querySelectorAll('[data-back]').forEach(function(x){x.addEventListener('click',function(){show(cur-1);});});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(cur<steps.length-1){ if(check(steps[cur]))show(cur+1); return; }
+    for(var k=0;k<steps.length;k++){ if(!check(steps[k],true)){ show(k); check(steps[k]); return; } }
+    var b=f.querySelector('[type=submit]'); b.disabled=true; m.textContent='שולח…';
     fetch(URL_,{method:'POST',body:new URLSearchParams(new FormData(f))})
       .then(function(r){return r.json();})
       .then(function(d){
         if(!d.ok)throw 0;
-        f.reset(); row.hidden=true; f.parent.required=false;
+        f.reset(); row.hidden=true; f.parent.required=false; show(0);
         m.textContent='קיבלנו! אם יתאים, נחזור אליכם.';
       })
       .catch(function(){m.textContent='השליחה לא הצליחה. נסו שוב, או כתבו לנו ל-banditim26@gmail.com';})
